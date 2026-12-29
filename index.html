@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotation & Service Portal</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --whatsapp: #25D366;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; padding: 20px 16px; text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.6rem; }
+    header p { margin: 4px 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+    .sync-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 10px; padding: 4px 12px; border-radius: 99px;
+      background: rgba(255,255,255,0.18); font-size: 0.8rem;
+    }
+    .sync-bar button {
+      background: rgba(255,255,255,0.25); color: #fff; border: none;
+      border-radius: 99px; padding: 2px 8px; cursor: pointer; font-size: 0.78rem;
+    }
+
+    .container { max-width: 1020px; margin: 20px auto; padding: 0 14px; }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+      background: var(--card); padding: 8px; border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .tab-btn {
+      flex: 1; min-width: 110px; padding: 10px 10px; border: none;
+      background: transparent; color: var(--muted); font-weight: 600;
+      border-radius: 8px; cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { margin: 22px 0 8px; font-size: 1.05rem; color: var(--text); border-left: 4px solid var(--primary); padding-left: 8px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; background: #fff;
+    }
+    textarea { resize: vertical; min-height: 75px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
+    th { background: #f8fafc; }
+    .text-right { text-align: right; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      padding: 9px 14px; border: none; border-radius: 8px; font-weight: 600;
+      cursor: pointer; font-size: 0.9rem; color: #fff; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 0.8rem; }
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--success); }
+    .btn-whatsapp { background: var(--whatsapp); }
+    .btn-danger { background: var(--danger); }
+    .btn-dark { background: #334155; }
+
+    .summary-box {
+      margin-top: 14px; padding: 12px 16px; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 8px; max-width: 340px; margin-left: auto;
+    }
+    .summary-line { display: flex; justify-content: space-between; margin: 4px 0; font-size: 0.95rem; }
+    .summary-total { font-weight: 700; font-size: 1.12rem; color: var(--primary-dark); border-top: 1px solid var(--border); padding-top: 6px; margin-top: 6px; }
+
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.8rem; font-weight: 600; background: #fef3c7; color: #92400e;
+    }
+    .badge.progress { background: #dbeafe; color: #1e40af; }
+    .badge.waiting { background: #fce7f3; color: #9d174d; }
+    .badge.done { background: #dcfce7; color: #166534; }
+
+    .admin-mode-banner {
+      display: none; background: #dcfce7; color: #166534;
+      border: 1px solid #86efac; border-radius: 8px;
+      padding: 8px 12px; margin-bottom: 12px; font-size: 0.88rem; font-weight: 600;
+    }
+
+    .result-box {
+      margin-top: 14px; padding: 14px; border-radius: 8px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; display: none;
+    }
+    .contact-card {
+      padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc;
+    }
+    .contact-card h3 { margin: 0 0 6px; font-size: 1rem; border: none; padding: 0; }
+
+    .qr-preview-box {
+      text-align: center; padding: 16px; border: 2px dashed var(--border);
+      border-radius: 12px; background: #fff;
+    }
+    .qr-preview-box img {
+      max-width: 240px; max-height: 240px; width: 100%; height: auto;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+
+    .bank-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.94rem;
+    }
+    .bank-row:last-child { border-bottom: none; }
+
+    .admin-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .stat-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; text-align: center;
+    }
+    .stat-card .num { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); }
+    .stat-card .lbl { font-size: 0.82rem; color: var(--muted); }
+
+    .panel-box {
+      background: #f8fafc; padding: 14px; border-radius: 8px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+
+    .print-header { display: none; }
+    @media print {
+      body { background: #fff; }
+      header, .tabs, .no-print, .admin-mode-banner { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .print-header { display: block; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .tab-content { display: none !important; }
+      #quotation { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="bizNameHeader">Your Business Name</h1>
+  <p id="bizTaglineHeader">Self-Service Quotation Maker & Service Request Portal</p>
+  <div class="sync-bar no-print">
+    <span id="syncStatus">🟡 Local Mode</span>
+    <button onclick="syncFromCloud(true)">↻ Sync</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Navigation Tabs -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" id="tabBtnQuotation" onclick="openTab('quotation', this)">📄 Quotation</button>
+    <button class="tab-btn" onclick="openTab('service', this)">🛠️ Service Request</button>
+    <button class="tab-btn" onclick="openTab('track', this)">🔍 Track Ticket</button>
+    <button class="tab-btn" onclick="openTab('payment', this)">💳 Payment / QR</button>
+    <button class="tab-btn" onclick="openTab('contact', this)">📞 Contact</button>
+    <button class="tab-btn" onclick="openTab('admin', this)">🔒 Admin</button>
+  </div>
+
+  <!-- 1. QUOTATION MAKER -->
+  <div id="quotation" class="tab-content active card">
+    <div class="print-header">
+      <h2 id="printBizName" style="border:none; margin:0; color:#000;"></h2>
+      <div id="printBizInfo" style="font-size:0.9rem;"></div>
+      <div style="margin-top:6px;">
+        <strong>Quotation No:</strong> <span id="printQuoteNo">Draft</span> |
+        <strong>Date:</strong> <span id="printDate"></span>
+      </div>
+    </div>
+
+    <div id="adminQuoteBanner" class="admin-mode-banner">
+      🔓 Admin Mode Active — Aap is quotation mein Discount (%) laga sakte hain aur quotation save/edit kar sakte hain.
+    </div>
+
+    <h2 class="no-print">Apna Quotation Khud Banayein</h2>
+
+    <div class="grid">
+      <div>
+        <label>Customer Name *</label>
+        <input type="text" id="qName" placeholder="e.g. Rajesh Kumar" />
+      </div>
+      <div>
+        <label>Mobile Number *</label>
+        <input type="tel" id="qPhone" placeholder="10-digit number" />
+      </div>
+      <div>
+        <label>GSTIN / Address (Optional)</label>
+        <input type="text" id="qAddress" placeholder="City or GST Number" />
+      </div>
+    </div>
+
+    <div class="grid no-print panel-box" style="align-items:end;">
+      <div>
+        <label>Item / Service Chunein</label>
+        <select id="itemSelect"></select>
+      </div>
+      <div>
+        <label>Quantity (Qty)</label>
+        <input type="number" id="itemQty" value="1" min="1" />
+      </div>
+      <div id="adminDiscountBox" style="display:none;">
+        <label>Discount (%) — Admin Only</label>
+        <input type="number" id="qDiscount" value="0" min="0" max="50" oninput="renderQuoteTable()" />
+      </div>
+      <div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addQuoteItem()">+ Item Jodein</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item / Description</th>
+            <th class="text-right">Rate (₹)</th>
+            <th class="text-right">Qty</th>
+            <th class="text-right">GST (%)</th>
+            <th class="text-right">Amount (₹)</th>
+            <th class="no-print">Remove</th>
+          </tr>
+        </thead>
+        <tbody id="quoteBody">
+          <tr><td colspan="7" style="text-align:center; color:#64748b;">Abhi koi item nahi joda gaya hai.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="summary-box">
+      <div class="summary-line"><span>Subtotal:</span> <strong id="subTotal">₹0.00</strong></div>
+      <div class="summary-line" id="discSummaryRow" style="display:none;"><span>Discount:</span> <strong id="discTotal">- ₹0.00</strong></div>
+      <div class="summary-line"><span>Total GST:</span> <strong id="gstTotal">₹0.00</strong></div>
+      <div class="summary-line summary-total"><span>Grand Total:</span> <span id="grandTotal">₹0.00</span></div>
+    </div>
+
+    <div class="btn-row no-print">
+      <button class="btn btn-success" onclick="saveQuotation()">💾 Save Quotation</button>
+      <button class="btn btn-dark" onclick="printQuotation()">🖨️ PDF Save / Print</button>
+      <button class="btn btn-whatsapp" onclick="sendQuoteWhatsApp()">💬 WhatsApp par Bhejein</button>
+      <button class="btn btn-danger" style="background:#64748b;" onclick="clearQuotation()">Clear</button>
+    </div>
+
+    <div id="quoteSaveResult" class="result-box no-print"></div>
+  </div>
+
+  <!-- 2. SERVICE REQUEST -->
+  <div id="service" class="tab-content card">
+    <h2>Nayi Service Request Darj Karein</h2>
+    <div class="grid">
+      <div>
+        <label>Aapka Naam *</label>
+        <input type="text" id="sName" placeholder="Full Name" />
+      </div>
+      <div>
+        <label>Mobile Number *</label>
+        <input type="tel" id="sPhone" placeholder="10-digit number" />
+      </div>
+      <div>
+        <label>Service Type *</label>
+        <select id="sType">
+          <option value="Computer / Laptop Repair">Computer / Laptop Repair</option>
+          <option value="CCTV Installation / Service">CCTV Installation / Service</option>
+          <option value="Printer / Network Issue">Printer / Network Issue</option>
+          <option value="Projector / Smart Board Service">Projector / Smart Board Service</option>
+          <option value="Software / Windows / Tally Support">Software / Windows / Tally Support</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Preferred Date</label>
+        <input type="date" id="sDate" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>Full Address</label>
+        <input type="text" id="sAddress" placeholder="House No., Area, City" />
+      </div>
+    </div>
+
+    <div>
+      <label>Issue Description *</label>
+      <textarea id="sIssue" placeholder="Apni problem likhein (e.g. PC on nahi ho raha, CCTV camera band hai...)"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-success" onclick="submitServiceRequest()">✅ Submit Karein & Ticket Number Payein</button>
+    </div>
+
+    <div id="serviceResult" class="result-box"></div>
+  </div>
+
+  <!-- 3. TICKET TRACKING -->
+  <div id="track" class="tab-content card">
+    <h2>Service Ticket Track Karein</h2>
+    <p style="font-size:0.9rem; color:var(--muted);">Apna ticket number (e.g. <code>SR-1001</code>) ya registered mobile number dalein:</p>
+    <div class="grid" style="align-items:end;">
+      <div>
+        <label>Ticket Number ya Mobile Number</label>
+        <input type="text" id="trackInput" placeholder="SR-1001 ya 9876543210" />
+      </div>
+      <div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="trackTicket()">🔍 Status Check Karein</button>
+      </div>
+    </div>
+    <div id="trackResult" style="margin-top:16px;"></div>
+  </div>
+
+  <!-- 4. PAYMENT / QR CODE -->
+  <div id="payment" class="tab-content card">
+    <h2>💳 Payment Details & UPI QR Code</h2>
+    <div class="grid" style="align-items:start;">
+      <!-- QR Code Card -->
+      <div class="qr-preview-box">
+        <h3 style="border:none; padding:0; margin:0 0 10px; text-align:center;">📱 Scan & Pay (UPI QR)</h3>
+        <img id="publicQrImg" src="" alt="UPI QR Code" style="display:none; margin:0 auto;" />
+        <p id="noQrMsg" style="color:var(--muted); font-size:0.9rem; margin:20px 0;">Abhi QR code upload nahi kiya gaya hai. Admin Panel se add karein.</p>
+        <div id="publicUpiBox" style="margin-top:12px; display:none;">
+          <div style="font-size:0.88rem; color:var(--muted);">UPI ID</div>
+          <strong id="publicUpiId" style="font-size:1.02rem;"></strong>
+          <div style="margin-top:6px;">
+            <button class="btn btn-primary btn-sm" onclick="copyText('publicUpiId', 'UPI ID')">📋 Copy UPI ID</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Account Card -->
+      <div class="panel-box" style="margin-bottom:0;">
+        <h3 style="border:none; padding:0; margin:0 0 10px;">🏦 Bank Account Details</h3>
+        <div class="bank-row"><span>Account Holder:</span> <strong id="pubAccHolder">-</strong></div>
+        <div class="bank-row"><span>Bank Name:</span> <strong id="pubBankName">-</strong></div>
+        <div class="bank-row"><span>Account Number:</span> <strong id="pubAccNo">-</strong></div>
+        <div class="bank-row"><span>IFSC Code:</span> <strong id="pubIfsc">-</strong></div>
+        <div class="bank-row"><span>Branch:</span> <strong id="pubBranch">-</strong></div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-dark btn-sm" onclick="copyText('pubAccNo', 'Account Number')">📋 Copy Account No</button>
+          <button class="btn btn-dark btn-sm" onclick="copyText('pubIfsc', 'IFSC Code')">📋 Copy IFSC</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CONTACT / WHATSAPP -->
+  <div id="contact" class="tab-content card">
+    <h2>Sampark Karein</h2>
+    <div class="grid">
+      <div class="contact-card">
+        <h3>🏢 Business Name</h3>
+        <p id="cBizName" style="margin:0; font-weight:600;"></p>
+        <p id="cAddress" style="margin:4px 0 0; color:var(--muted);"></p>
+      </div>
+      <div class="contact-card">
+        <h3>⏰ Timing</h3>
+        <p id="cTiming" style="margin:0; color:var(--muted);"></p>
+      </div>
+      <div class="contact-card">
+        <h3>📞 Direct Contact</h3>
+        <p id="cPhone" style="margin:0; font-weight:600;"></p>
+        <div class="btn-row" style="margin-top:10px;">
+          <a id="callLink" class="btn btn-primary" style="text-decoration:none;">📞 Call Now</a>
+          <a id="waDirectLink" target="_blank" class="btn btn-whatsapp" style="text-decoration:none;">💬 WhatsApp Chat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ADMIN PANEL -->
+  <div id="admin" class="tab-content card">
+    <h2>🔒 Admin Panel</h2>
+
+    <div id="adminLoginView" style="max-width:340px;">
+      <div style="margin-bottom:10px;">
+        <label>Username</label>
+        <input type="text" id="adminUserInput" placeholder="e.g. admin" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input type="password" id="adminPassInput" placeholder="Password" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="adminLogin()">Login Karein</button>
+      </div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <span style="color:var(--success); font-weight:600;">✅ Logged in as: <strong id="currentAdminBadge"></strong></span>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="openNewAdminQuote()">+ Naya Quotation Banayein</button>
+          <button class="btn btn-dark btn-sm" onclick="adminLogout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card"><div class="num" id="statQuotes">0</div><div class="lbl">Saved Quotations</div></div>
+        <div class="stat-card"><div class="num" id="statProducts">0</div><div class="lbl">Total Items</div></div>
+        <div class="stat-card"><div class="num" id="statTickets">0</div><div class="lbl">Total Tickets</div></div>
+        <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">Pending Tickets</div></div>
+      </div>
+
+      <h3>📄 Saved Quotations</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quote No</th>
+              <th>Customer & Phone</th>
+              <th>Items</th>
+              <th class="text-right">Discount</th>
+              <th class="text-right">Total (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminQuotesBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Bank Account & QR Code Management -->
+      <h3>💳 Bank Account & UPI QR Code (Add / Edit)</h3>
+      <div class="panel-box">
+        <div class="grid">
+          <div>
+            <label>Account Holder Name</label>
+            <input type="text" id="setAccHolder" placeholder="e.g. Romesh Tech Support" />
+          </div>
+          <div>
+            <label>Bank Name</label>
+            <input type="text" id="setBankName" placeholder="e.g. State Bank of India" />
+          </div>
+          <div>
+            <label>Account Number</label>
+            <input type="text" id="setAccNo" placeholder="e.g. 123456789012" />
+          </div>
+          <div>
+            <label>IFSC Code</label>
+            <input type="text" id="setIfsc" placeholder="e.g. SBIN0001234" />
+          </div>
+          <div>
+            <label>Branch Name</label>
+            <input type="text" id="setBranch" placeholder="e.g. Kakadeo, Kanpur" />
+          </div>
+          <div>
+            <label>UPI ID</label>
+            <input type="text" id="setUpiId" placeholder="e.g. business@upi" />
+          </div>
+        </div>
+
+        <div class="grid" style="align-items:center; margin-top:10px;">
+          <div>
+            <label>QR Code Photo Upload Karein (Gallery / PC se)</label>
+            <input type="file" id="qrFileInput" accept="image/*" onchange="handleQrUpload(event)" />
+            <p style="font-size:0.78rem; color:var(--muted); margin:4px 0 0;">*Photo automatically compress hokar save hogi.</p>
+          </div>
+          <div>
+            <label>Ya QR Image URL Paste Karein (Optional)</label>
+            <input type="text" id="setQrUrl" placeholder="https://..." oninput="previewAdminQrFromUrl()" />
+          </div>
+          <div style="text-align:center;">
+            <img id="adminQrPreview" src="" alt="QR Preview" style="max-width:110px; max-height:110px; display:none; border:1px solid var(--border); border-radius:8px; margin:0 auto 6px;" />
+            <button type="button" class="btn btn-danger btn-sm" id="removeQrBtn" style="display:none;" onclick="removeQrPhoto()">Remove QR</button>
+          </div>
+        </div>
+
+        <button class="btn btn-success" style="margin-top:10px;" onclick="savePaymentSettings()">💾 Save Account & QR Details</button>
+      </div>
+
+      <h3>🏢 Business Name & Details Badlein</h3>
+      <div class="panel-box">
+        <div class="grid">
+          <div>
+            <label>Business Name *</label>
+            <input type="text" id="setBizName" />
+          </div>
+          <div>
+            <label>Tagline</label>
+            <input type="text" id="setTagline" />
+          </div>
+          <div>
+            <label>WhatsApp Number (91 ke saath)</label>
+            <input type="text" id="setWa" placeholder="919876543210" />
+          </div>
+          <div>
+            <label>Display Phone Number</label>
+            <input type="text" id="setPhone" placeholder="+91 98765 43210" />
+          </div>
+          <div>
+            <label>Address</label>
+            <input type="text" id="setAddress" />
+          </div>
+          <div>
+            <label>Timing</label>
+            <input type="text" id="setTiming" />
+          </div>
+        </div>
+        <button class="btn btn-success" onclick="saveBusinessSettings()">💾 Save Business Details</button>
+      </div>
+
+      <h3>📦 Items & Rate List Manage Karein</h3>
+      <div class="grid panel-box" style="align-items:end;">
+        <input type="hidden" id="editProdId" />
+        <div>
+          <label>Item / Service Name *</label>
+          <input type="text" id="prodName" placeholder="e.g. 256GB NVMe SSD" />
+        </div>
+        <div>
+          <label>Rate (₹) *</label>
+          <input type="number" id="prodPrice" placeholder="e.g. 1850" min="0" />
+        </div>
+        <div>
+          <label>GST (%)</label>
+          <input type="number" id="prodGst" value="18" min="0" max="28" />
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-success" style="flex:1; justify-content:center;" id="saveProdBtn" onclick="saveProduct()">+ Add Item</button>
+          <button class="btn btn-dark btn-sm" id="cancelEditBtn" style="display:none;" onclick="resetProdForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item Name</th>
+              <th class="text-right">Rate (₹)</th>
+              <th class="text-right">GST (%)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductBody"></tbody>
+        </table>
+      </div>
+
+      <h3>🛠️ Service Request Tickets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Customer & Phone</th>
+              <th>Service & Issue</th>
+              <th>Status Update</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTicketBody"></tbody>
+        </table>
+      </div>
+
+      <h3>👥 Admin Users & Password Management</h3>
+      <div class="grid">
+        <div class="panel-box" style="margin-bottom:0;">
+          <label style="margin-bottom:8px; color:var(--primary-dark);">➕ Naya Admin User Banayein</label>
+          <input type="text" id="newAdminUser" placeholder="Username (e.g. manager)" style="margin-bottom:8px;" />
+          <input type="password" id="newAdminPass" placeholder="Password" style="margin-bottom:10px;" />
+          <button class="btn btn-primary" onclick="addAdminUser()">+ Add Admin User</button>
+        </div>
+
+        <div class="panel-box" style="margin-bottom:0;">
+          <label style="margin-bottom:8px; color:var(--primary-dark);">🔑 Apna Password Badlein</label>
+          <input type="password" id="currPass" placeholder="Purana (Current) Password" style="margin-bottom:8px;" />
+          <input type="password" id="newPass" placeholder="Naya Password" style="margin-bottom:10px;" />
+          <button class="btn btn-success" onclick="changeOwnPassword()">Update Password</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Admin Username</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========================================================
+  // Yahan apna Google Apps Script Web App URL paste karein:
+  // ========================================================
+  const API_URL = "https://script.google.com/macros/s/AKfycbw4vdBAONwTDtuWak-HpkLq6PDrOxVUKLrJTOOF0yR_xYqEYuN-elDmA5QHIxX1B_Dz/exec";
+
+  const isCloudConfigured = () => API_URL && API_URL.startsWith("https://");
+
+  function setSyncStatus(text) {
+    document.getElementById("syncStatus").innerText = text;
+  }
+
+  let authToken = null;
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+  async function api(action, data, extra = {}) {
+    // text/plain "simple request" hai, isliye CORS preflight (OPTIONS) nahi hota
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, data, token: authToken, ...extra })
+    });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error);
+    return out;
+  }
+
+  async function syncFromCloud(showAlert = false) {
+    if (!isCloudConfigured()) { setSyncStatus("🟡 Local Mode (API_URL set nahi hai)"); return; }
+    setSyncStatus("🔄 Syncing...");
+    try {
+      let data;
+      if (authToken) data = await api("syncAll");
+      else {
+        data = await (await fetch(API_URL)).json();
+        if (!data.ok) throw new Error(data.error);
+      }
+      if (data.settings && data.settings.businessName) localStorage.setItem("portalSettings", JSON.stringify(data.settings));
+      if (data.products && data.products.length) localStorage.setItem("portalProducts", JSON.stringify(data.products));
+      if (data.quotations) localStorage.setItem("savedQuotations", JSON.stringify(data.quotations));
+      if (data.tickets) localStorage.setItem("serviceTickets", JSON.stringify(data.tickets));
+      if (data.admins) localStorage.setItem("portalAdmins", JSON.stringify(data.admins));
+
+      applyBusinessSettings();
+      populateProductDropdown();
+      if (currentAdminUser) renderAdminPanel();
+      setSyncStatus("🟢 Cloud Synced");
+      if (showAlert) alert("Google Sheets se latest data sync ho gaya!");
+    } catch (err) {
+      setSyncStatus("🟠 Offline (Local Data)");
+      if (showAlert) alert("Sync nahi hua: " + err.message);
+    }
+  }
+
+  let saveQueue = Promise.resolve();
+  function syncToCloud(action, payload, extra) {
+    if (!isCloudConfigured()) return saveQueue;
+    setSyncStatus("🔄 Saving...");
+    saveQueue = saveQueue
+      .then(() => api(action, payload, extra))
+      .then(() => setSyncStatus("🟢 Cloud Synced"))
+      .catch(err => {
+        setSyncStatus("🔴 Save FAIL");
+        alert("Cloud par save NAHI hua: " + err.message + "\nDobara login karke phir se save karein.");
+      });
+    return saveQueue;
+  }
+
+  // Pehli baar: is browser ka purana data khaali Sheet mein daalna
+  async function migrateLocalData() {
+    const cloud = await api("syncAll");
+    if (cloud.quotations.length || cloud.tickets.length || cloud.products.length || cloud.settings.businessName) return;
+    if (!confirm("Sheet khaali hai. Is browser ka data (settings, items, quotations, tickets) upload karein?")) return;
+    await api("saveSettings", getSettings());
+    await api("saveProducts", getProducts());
+    await api("saveQuotations", getSavedQuotes());
+    await api("saveTickets", getTickets());
+  }
+
+  const DEFAULT_CONFIG = {
+    businessName: "Romesh Tech Support",
+    tagline: "Self-Service Quotation Maker & Service Request Portal",
+    whatsappNumber: "919876543210",
+    phoneDisplay: "+91 98765 43210",
+    address: "Aapki dukaan ka pata, Kanpur, Uttar Pradesh",
+    timing: "Somwar - Shaniwar: 10:00 AM se 8:00 PM tak",
+    accHolder: "",
+    bankName: "",
+    accNo: "",
+    ifsc: "",
+    branch: "",
+    upiId: "",
+    qrImage: ""
+  };
+
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: "Desktop PC Setup (i5 12th Gen, 8GB, 512GB SSD)", price: 28500, gst: 18 },
+    { id: 2, name: "120GB SATA SSD Upgrade", price: 1200, gst: 18 },
+    { id: 3, name: "4GB DDR3 / DDR4 RAM Upgrade", price: 950, gst: 18 },
+    { id: 4, name: "CCTV 4-Camera HD Setup (with Installation)", price: 11500, gst: 18 },
+    { id: 5, name: "Laser Printer Servicing", price: 650, gst: 18 },
+    { id: 6, name: "Windows Installation & Setup", price: 500, gst: 18 },
+    { id: 7, name: "Annual Maintenance Contract (AMC - Per PC)", price: 1500, gst: 18 }
+  ];
+
+  // Sirf Local Mode (bina API_URL) ke liye. Cloud mode mein password Sheet par hashed rehta hai.
+  const DEFAULT_ADMINS = [{ username: "admin", password: "admin123" }];
+
+  const getSettings = () => ({ ...DEFAULT_CONFIG, ...(JSON.parse(localStorage.getItem("portalSettings") || "null") || {}) });
+  const saveSettingsToStorage = obj => {
+    localStorage.setItem("portalSettings", JSON.stringify(obj));
+    syncToCloud("saveSettings", obj);
+  };
+
+  function getProducts() {
+    const saved = localStorage.getItem("portalProducts");
+    if (saved) return JSON.parse(saved);
+    localStorage.setItem("portalProducts", JSON.stringify(DEFAULT_PRODUCTS));
+    return [...DEFAULT_PRODUCTS];
+  }
+  const saveProductsToStorage = list => {
+    localStorage.setItem("portalProducts", JSON.stringify(list));
+    syncToCloud("saveProducts", list);
+  };
+
+  function getAdmins() {
+    const saved = localStorage.getItem("portalAdmins");
+    if (saved) return JSON.parse(saved);
+    localStorage.setItem("portalAdmins", JSON.stringify(DEFAULT_ADMINS));
+    return [...DEFAULT_ADMINS];
+  }
+  const saveAdmins = list => {
+    localStorage.setItem("portalAdmins", JSON.stringify(list));
+    syncToCloud("saveAdmins", list);
+  };
+
+  const getTickets = () => JSON.parse(localStorage.getItem("serviceTickets") || "[]");
+  const saveTickets = (list, changed = [], deleted = []) => {
+    localStorage.setItem("serviceTickets", JSON.stringify(list));
+    syncToCloud("saveTickets", changed, { deleted });
+  };
+
+  const getSavedQuotes = () => JSON.parse(localStorage.getItem("savedQuotations") || "[]");
+  const saveSavedQuotes = (list, deleted = []) => {
+    localStorage.setItem("savedQuotations", JSON.stringify(list));
+    if (deleted.length) syncToCloud("saveQuotations", [], { deleted });
+  };
+
+  let currentAdminUser = null;
+  let quoteItems = [];
+  let currentQuoteNo = null;
+  let tempQrBase64 = "";
+
+  function applyBusinessSettings() {
+    const s = getSettings();
+    document.title = s.businessName + " — Quotation & Service Portal";
+    document.getElementById("bizNameHeader").innerText = s.businessName;
+    document.getElementById("bizTaglineHeader").innerText = s.tagline;
+    document.getElementById("printBizName").innerText = s.businessName;
+    document.getElementById("printBizInfo").innerText = `${s.address} | Phone: ${s.phoneDisplay}`;
+    document.getElementById("cBizName").innerText = s.businessName;
+    document.getElementById("cAddress").innerText = s.address;
+    document.getElementById("cTiming").innerText = s.timing;
+    document.getElementById("cPhone").innerText = s.phoneDisplay;
+    document.getElementById("callLink").href = `tel:+${s.whatsappNumber}`;
+    document.getElementById("waDirectLink").href = `https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent("Namaste, mujhe service/quotation ke baare mein jaankari chahiye.")}`;
+
+    // Payment / QR public display
+    document.getElementById("pubAccHolder").innerText = s.accHolder || "-";
+    document.getElementById("pubBankName").innerText = s.bankName || "-";
+    document.getElementById("pubAccNo").innerText = s.accNo || "-";
+    document.getElementById("pubIfsc").innerText = s.ifsc || "-";
+    document.getElementById("pubBranch").innerText = s.branch || "-";
+
+    const upiBox = document.getElementById("publicUpiBox");
+    if (s.upiId) {
+      document.getElementById("publicUpiId").innerText = s.upiId;
+      upiBox.style.display = "block";
+    } else {
+      upiBox.style.display = "none";
+    }
+
+    const qrImg = document.getElementById("publicQrImg");
+    const noQr = document.getElementById("noQrMsg");
+    if (s.qrImage) {
+      qrImg.src = s.qrImage;
+      qrImg.style.display = "block";
+      noQr.style.display = "none";
+    } else {
+      qrImg.style.display = "none";
+      noQr.style.display = "block";
+    }
+  }
+  applyBusinessSettings();
+
+  function copyText(elementId, label) {
+    const val = document.getElementById(elementId).innerText.trim();
+    if (!val || val === "-") { alert(`${label} abhi add nahi kiya gaya hai.`); return; }
+    navigator.clipboard.writeText(val).then(() => alert(`${label} copy ho gaya: ${val}`));
+  }
+
+  function populateProductDropdown() {
+    const itemSelect = document.getElementById("itemSelect");
+    itemSelect.innerHTML = getProducts().map(p =>
+      `<option value="${p.id}">${esc(p.name)} - ₹${p.price} (+${p.gst}% GST)</option>`
+    ).join("");
+  }
+  populateProductDropdown();
+
+  function updateAdminUIState() {
+    const isAdmin = Boolean(currentAdminUser);
+    document.getElementById("adminDiscountBox").style.display = isAdmin ? "block" : "none";
+    document.getElementById("adminQuoteBanner").style.display = isAdmin ? "block" : "none";
+    if (!isAdmin) document.getElementById("qDiscount").value = 0;
+    renderQuoteTable();
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+    if (tabId === "quotation") { populateProductDropdown(); updateAdminUIState(); }
+    if (tabId === "admin" && currentAdminUser) renderAdminPanel();
+  }
+
+  function openNewAdminQuote() {
+    clearQuotation();
+    openTab("quotation", document.getElementById("tabBtnQuotation"));
+  }
+
+  // ================= QR PHOTO UPLOAD =================
+  function handleQrUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxSize = 360;
+        let w = img.width, h = img.height;
+        if (w > maxSize || h > maxSize) {
+          if (w > h) { h = Math.round(h * maxSize / w); w = maxSize; }
+          else { w = Math.round(w * maxSize / h); h = maxSize; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); // transparent PNG kaala na ho
+        ctx.drawImage(img, 0, 0, w, h);
+        tempQrBase64 = canvas.toDataURL("image/jpeg", 0.8);
+        document.getElementById("setQrUrl").value = "";
+        showAdminQrPreview(tempQrBase64);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function previewAdminQrFromUrl() {
+    const url = document.getElementById("setQrUrl").value.trim();
+    if (url) {
+      tempQrBase64 = url;
+      showAdminQrPreview(url);
+    }
+  }
+
+  function showAdminQrPreview(src) {
+    const img = document.getElementById("adminQrPreview");
+    const btn = document.getElementById("removeQrBtn");
+    if (src) {
+      img.src = src;
+      img.style.display = "block";
+      btn.style.display = "inline-flex";
+    } else {
+      img.style.display = "none";
+      btn.style.display = "none";
+    }
+  }
+
+  function removeQrPhoto() {
+    tempQrBase64 = "";
+    document.getElementById("qrFileInput").value = "";
+    document.getElementById("setQrUrl").value = "";
+    showAdminQrPreview("");
+  }
+
+  function savePaymentSettings() {
+    const current = getSettings();
+    const updated = {
+      ...current,
+      accHolder: document.getElementById("setAccHolder").value.trim(),
+      bankName: document.getElementById("setBankName").value.trim(),
+      accNo: document.getElementById("setAccNo").value.trim(),
+      ifsc: document.getElementById("setIfsc").value.trim(),
+      branch: document.getElementById("setBranch").value.trim(),
+      upiId: document.getElementById("setUpiId").value.trim(),
+      qrImage: tempQrBase64
+    };
+    saveSettingsToStorage(updated);
+    applyBusinessSettings();
+    alert("Bank Account & QR Code successfully save ho gaye!");
+  }
+
+  // ================= QUOTATION LOGIC =================
+  function addQuoteItem() {
+    const id = Number(document.getElementById("itemSelect").value);
+    const qty = Number(document.getElementById("itemQty").value) || 1;
+    const product = getProducts().find(p => p.id === id);
+    if (!product || qty < 1) return;
+
+    const existing = quoteItems.find(i => i.id === id);
+    if (existing) existing.qty += qty;
+    else quoteItems.push({ ...product, qty });
+
+    renderQuoteTable();
+  }
+
+  function removeQuoteItem(index) {
+    quoteItems.splice(index, 1);
+    renderQuoteTable();
+  }
+
+  function getQuoteTotals() {
+    const discPct = currentAdminUser
+      ? Math.min(50, Math.max(0, Number(document.getElementById("qDiscount").value) || 0))
+      : 0;
+
+    let subTotal = 0, gstTotal = 0;
+    quoteItems.forEach(item => {
+      const base = item.price * item.qty;
+      const discountedBase = base * (1 - discPct / 100);
+      subTotal += base;
+      gstTotal += discountedBase * (item.gst / 100);
+    });
+    const discAmt = subTotal * (discPct / 100);
+    const grandTotal = (subTotal - discAmt) + gstTotal;
+    return { discPct, subTotal, discAmt, gstTotal, grandTotal };
+  }
+
+  function renderQuoteTable() {
+    const tbody = document.getElementById("quoteBody");
+    const { discPct, subTotal, discAmt, gstTotal, grandTotal } = getQuoteTotals();
+
+    document.getElementById("discSummaryRow").style.display = discPct > 0 ? "flex" : "none";
+
+    if (quoteItems.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#64748b;">Abhi koi item nahi joda gaya hai.</td></tr>`;
+      document.getElementById("subTotal").innerText = "₹0.00";
+      document.getElementById("discTotal").innerText = "- ₹0.00";
+      document.getElementById("gstTotal").innerText = "₹0.00";
+      document.getElementById("grandTotal").innerText = "₹0.00";
+      return;
+    }
+
+    tbody.innerHTML = quoteItems.map((item, idx) => {
+      const base = item.price * item.qty;
+      const discountedBase = base * (1 - discPct / 100);
+      const gstAmt = discountedBase * (item.gst / 100);
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(item.name)}</td>
+          <td class="text-right">${item.price.toFixed(2)}</td>
+          <td class="text-right">${item.qty}</td>
+          <td class="text-right">${item.gst}%</td>
+          <td class="text-right">${(discountedBase + gstAmt).toFixed(2)}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="removeQuoteItem(${idx})">X</button></td>
+        </tr>
+      `;
+    }).join("");
+
+    document.getElementById("subTotal").innerText = `₹${subTotal.toFixed(2)}`;
+    document.getElementById("discTotal").innerText = `- ₹${discAmt.toFixed(2)} (${discPct}%)`;
+    document.getElementById("gstTotal").innerText = `₹${gstTotal.toFixed(2)}`;
+    document.getElementById("grandTotal").innerText = `₹${grandTotal.toFixed(2)}`;
+  }
+
+  async function saveQuotation() {
+    if (quoteItems.length === 0) { alert("Pehle kam se kam ek item jodein."); return; }
+    const name = document.getElementById("qName").value.trim() || "Walk-in Customer";
+    const phone = document.getElementById("qPhone").value.trim();
+    const addr = document.getElementById("qAddress").value.trim();
+    const { discPct, subTotal, discAmt, gstTotal, grandTotal } = getQuoteTotals();
+
+    const list = getSavedQuotes();
+    const quoteNo = currentQuoteNo || `QT-${1001 + list.length}`;
+    let record = {
+      quoteNo, name, phone, addr,
+      items: JSON.parse(JSON.stringify(quoteItems)),
+      discPct, subTotal, discAmt, gstTotal, grandTotal,
+      createdBy: currentAdminUser ? `Admin (${currentAdminUser})` : "Customer",
+      date: new Date().toLocaleString("en-IN")
+    };
+
+    if (isCloudConfigured()) {
+      try {
+        setSyncStatus("🔄 Saving...");
+        record = (await api("saveQuote", { ...record, quoteNo: currentQuoteNo })).record; // number server deta hai
+        setSyncStatus("🟢 Cloud Synced");
+      } catch (err) { setSyncStatus("🔴 Save FAIL"); alert("Quotation save nahi hua: " + err.message); return; }
+    }
+
+    const existingIdx = list.findIndex(q => q.quoteNo === record.quoteNo);
+    if (existingIdx !== -1) list[existingIdx] = record;
+    else list.push(record);
+
+    saveSavedQuotes(list);
+    currentQuoteNo = record.quoteNo;
+    document.getElementById("printQuoteNo").innerText = record.quoteNo;
+
+    const resBox = document.getElementById("quoteSaveResult");
+    resBox.style.display = "block";
+    resBox.innerHTML = `✅ Quotation <strong>${esc(record.quoteNo)}</strong> successfully save ho gaya! (Total: <strong>₹${record.grandTotal.toFixed(2)}</strong>)`;
+  }
+
+  function loadSavedQuote(quoteNo) {
+    const q = getSavedQuotes().find(x => x.quoteNo === quoteNo);
+    if (!q) return;
+    currentQuoteNo = q.quoteNo;
+    document.getElementById("qName").value = q.name;
+    document.getElementById("qPhone").value = q.phone || "";
+    document.getElementById("qAddress").value = q.addr || "";
+    document.getElementById("qDiscount").value = currentAdminUser ? (q.discPct || 0) : 0;
+    document.getElementById("printQuoteNo").innerText = q.quoteNo;
+    quoteItems = JSON.parse(JSON.stringify(q.items || []));
+    openTab("quotation", document.getElementById("tabBtnQuotation"));
+    renderQuoteTable();
+  }
+
+  function deleteSavedQuote(quoteNo) {
+    if (!confirm(`Kya aap quotation ${quoteNo} ko delete karna chahte hain?`)) return;
+    saveSavedQuotes(getSavedQuotes().filter(q => q.quoteNo !== quoteNo), [quoteNo]);
+    renderAdminPanel();
+  }
+
+  function printQuotation() {
+    if (quoteItems.length === 0) { alert("Pehle kam se kam ek item jodein."); return; }
+    document.getElementById("printQuoteNo").innerText = currentQuoteNo || "Draft";
+    document.getElementById("printDate").innerText = new Date().toLocaleDateString("en-IN");
+    window.print();
+  }
+
+  function clearQuotation() {
+    quoteItems = [];
+    currentQuoteNo = null;
+    document.getElementById("qName").value = "";
+    document.getElementById("qPhone").value = "";
+    document.getElementById("qAddress").value = "";
+    document.getElementById("qDiscount").value = 0;
+    document.getElementById("printQuoteNo").innerText = "Draft";
+    document.getElementById("quoteSaveResult").style.display = "none";
+    renderQuoteTable();
+  }
+
+  function sendQuoteWhatsApp() {
+    if (quoteItems.length === 0) { alert("Pehle kam se kam ek item jodein."); return; }
+    const s = getSettings();
+    const name = document.getElementById("qName").value.trim() || "Customer";
+    const phone = document.getElementById("qPhone").value.trim();
+    const addr = document.getElementById("qAddress").value.trim();
+    const { discPct, grandTotal } = getQuoteTotals();
+
+    let msg = `*Quotation - ${s.businessName}*\n`;
+    if (currentQuoteNo) msg += `Quote No: *${currentQuoteNo}*\n`;
+    msg += `Name: ${name}\n`;
+    if (phone) msg += `Mobile: ${phone}\n`;
+    if (addr) msg += `Address/GST: ${addr}\n`;
+    msg += `\n*Items:*\n`;
+    quoteItems.forEach((item, i) => {
+      msg += `${i + 1}. ${item.name} x ${item.qty} (₹${item.price}/-)\n`;
+    });
+    if (discPct > 0) msg += `\nDiscount: ${discPct}%`;
+    msg += `\n*Grand Total (GST incl.): ₹${grandTotal.toFixed(2)}*`;
+
+    window.open(`https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  // ================= SERVICE REQUEST & TRACKING =================
+  function statusClass(status) {
+    if (status === "In Progress") return "progress";
+    if (status === "Parts Waiting") return "waiting";
+    if (status === "Completed") return "done";
+    return "";
+  }
+
+  async function submitServiceRequest() {
+    const s = getSettings();
+    const name = document.getElementById("sName").value.trim();
+    const phone = document.getElementById("sPhone").value.trim();
+    const type = document.getElementById("sType").value;
+    const date = document.getElementById("sDate").value || "ASAP";
+    const addr = document.getElementById("sAddress").value.trim();
+    const issue = document.getElementById("sIssue").value.trim();
+
+    if (!name || !phone || !issue) {
+      alert("Kripya naam, mobile number aur problem zaroor bharein.");
+      return;
+    }
+
+    let ticketId;
+    if (isCloudConfigured()) {
+      try { ticketId = (await api("createTicket", { name, phone, type, date, addr, issue })).id; }
+      catch (err) { alert("Request save nahi hui: " + err.message); return; }
+    } else {
+      const tickets = getTickets();
+      ticketId = `SR-${1001 + tickets.length}`;
+      tickets.push({ id: ticketId, name, phone, type, date, addr, issue, status: "Pending", createdAt: new Date().toLocaleString("en-IN") });
+      saveTickets(tickets);
+    }
+
+    const waMsg = `*Nayi Service Request - ${s.businessName}*\nTicket ID: *${ticketId}*\nName: ${name}\nMobile: ${phone}\nService: ${type}\nDate: ${date}\nAddress: ${addr || '-'}\nIssue: ${issue}`;
+    const waUrl = `https://wa.me/${s.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+
+    const box = document.getElementById("serviceResult");
+    box.style.display = "block";
+    box.innerHTML = `
+      <strong>✅ Service request darj ho gayi hai!</strong><br/>
+      Aapka Ticket Number: <strong style="font-size:1.15rem; color:#1d4ed8;">${ticketId}</strong><br/>
+      <p style="margin:6px 0 10px; font-size:0.9rem;">Turant update ke liye WhatsApp par message bhejein:</p>
+      <a href="${waUrl}" target="_blank" class="btn btn-whatsapp" style="text-decoration:none;">💬 WhatsApp par Bhejein</a>
+    `;
+    document.getElementById("sIssue").value = "";
+  }
+
+  async function trackTicket() {
+    const query = document.getElementById("trackInput").value.trim().toLowerCase();
+    const resDiv = document.getElementById("trackResult");
+    if (!query) { alert("Kripya ticket number ya mobile number dalein."); return; }
+
+    let matches;
+    if (isCloudConfigured()) {
+      try { matches = (await api("trackTicket", { query })).tickets; }
+      catch (err) { alert("Status check nahi hua: " + err.message); return; }
+    } else {
+      matches = getTickets().filter(
+        t => String(t.id).toLowerCase() === query || String(t.phone).replace(/\s+/g, "") === query.replace(/\s+/g, ""));
+    }
+
+    if (matches.length === 0) {
+      resDiv.innerHTML = `<div style="padding:12px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#991b1b;">Koi ticket nahi mila.</div>`;
+      return;
+    }
+
+    resDiv.innerHTML = matches.map(t => `
+      <div style="border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px; background:#f8fafc;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>${esc(t.id)} — ${esc(t.type)}</strong>
+          <span class="badge ${statusClass(t.status)}">${esc(t.status)}</span>
+        </div>
+        <div style="font-size:0.88rem; color:var(--muted); margin-top:4px;">Date: ${esc(t.createdAt)}</div>
+      </div>
+    `).join("");
+  }
+
+  // ================= ADMIN PANEL LOGIC =================
+  async function adminLogin() {
+    const u = document.getElementById("adminUserInput").value.trim();
+    const p = document.getElementById("adminPassInput").value;
+    let username;
+    if (isCloudConfigured()) {
+      try {
+        const out = await api("login", { username: u, password: p });
+        authToken = out.token; username = out.username;
+        await migrateLocalData();
+        await syncFromCloud();
+      } catch (err) { alert(err.message); return; }
+    } else {
+      const found = getAdmins().find(a => String(a.username).toLowerCase() === u.toLowerCase() && String(a.password) === p);
+      if (!found) { alert("Galat username ya password!"); return; }
+      username = found.username;
+    }
+    currentAdminUser = username;
+    document.getElementById("currentAdminBadge").innerText = username;
+    document.getElementById("adminLoginView").style.display = "none";
+    document.getElementById("adminDashboard").style.display = "block";
+    document.getElementById("adminUserInput").value = "";
+    document.getElementById("adminPassInput").value = "";
+    updateAdminUIState();
+    renderAdminPanel();
+  }
+
+  async function adminLogout() {
+    await saveQueue;
+    currentAdminUser = null;
+    if (authToken) { // customer data is browser mein na chhodein
+      authToken = null;
+      ["savedQuotations", "serviceTickets", "portalAdmins"].forEach(k => localStorage.removeItem(k));
+    }
+    document.getElementById("adminLoginView").style.display = "block";
+    document.getElementById("adminDashboard").style.display = "none";
+    updateAdminUIState();
+  }
+
+  function renderAdminPanel() {
+    const s = getSettings();
+    const quotes = getSavedQuotes();
+    const products = getProducts();
+    const tickets = getTickets();
+    const admins = getAdmins();
+
+    document.getElementById("statQuotes").innerText = quotes.length;
+    document.getElementById("statProducts").innerText = products.length;
+    document.getElementById("statTickets").innerText = tickets.length;
+    document.getElementById("statPending").innerText = tickets.filter(t => t.status === "Pending").length;
+
+    const qBody = document.getElementById("adminQuotesBody");
+    if (quotes.length === 0) {
+      qBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">Abhi koi quotation save nahi hai.</td></tr>`;
+    } else {
+      qBody.innerHTML = quotes.slice().reverse().map(q => `
+        <tr>
+          <td><strong>${esc(q.quoteNo)}</strong><br/><span style="font-size:0.76rem; color:#64748b;">${esc(q.createdBy)}</span></td>
+          <td>${esc(q.name)}<br/><span style="font-size:0.8rem; color:#64748b;">${esc(q.phone || '-')}</span></td>
+          <td>${(q.items || []).length} item(s)<br/><span style="font-size:0.76rem; color:#64748b;">${esc(q.date)}</span></td>
+          <td class="text-right">${q.discPct || 0}%</td>
+          <td class="text-right"><strong>₹${Number(q.grandTotal).toFixed(2)}</strong></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-primary btn-sm" onclick="loadSavedQuote('${esc(q.quoteNo)}')">Open / Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteSavedQuote('${esc(q.quoteNo)}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // Populate Payment & QR settings
+    document.getElementById("setAccHolder").value = s.accHolder || "";
+    document.getElementById("setBankName").value = s.bankName || "";
+    document.getElementById("setAccNo").value = s.accNo || "";
+    document.getElementById("setIfsc").value = s.ifsc || "";
+    document.getElementById("setBranch").value = s.branch || "";
+    document.getElementById("setUpiId").value = s.upiId || "";
+    tempQrBase64 = s.qrImage || "";
+    document.getElementById("setQrUrl").value = (s.qrImage && s.qrImage.startsWith("http")) ? s.qrImage : "";
+    showAdminQrPreview(tempQrBase64);
+
+    // Populate Business settings
+    document.getElementById("setBizName").value = s.businessName;
+    document.getElementById("setTagline").value = s.tagline;
+    document.getElementById("setWa").value = s.whatsappNumber;
+    document.getElementById("setPhone").value = s.phoneDisplay;
+    document.getElementById("setAddress").value = s.address;
+    document.getElementById("setTiming").value = s.timing;
+
+    document.getElementById("adminProductBody").innerHTML = products.map((p, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${esc(p.name)}</td>
+        <td class="text-right">₹${p.price}</td>
+        <td class="text-right">${p.gst}%</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-primary btn-sm" onclick="editProduct(${p.id})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Delete</button>
+        </td>
+      </tr>
+    `).join("");
+
+    const tBody = document.getElementById("adminTicketBody");
+    if (tickets.length === 0) {
+      tBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">Abhi koi service ticket nahi hai.</td></tr>`;
+    } else {
+      tBody.innerHTML = tickets.map((t, idx) => `
+        <tr>
+          <td><strong>${esc(t.id)}</strong><br/><span style="font-size:0.78rem; color:#64748b;">${esc(t.createdAt)}</span></td>
+          <td>${esc(t.name)}<br/><span style="font-size:0.82rem; color:#64748b;">${esc(t.phone)}</span></td>
+          <td><strong>${esc(t.type)}</strong><br/><span style="font-size:0.82rem;">${esc(t.issue)}</span></td>
+          <td>
+            <select onchange="updateTicketStatus(${idx}, this.value)" style="min-width:130px; padding:5px;">
+              <option value="Pending" ${t.status === "Pending" ? "selected" : ""}>Pending</option>
+              <option value="In Progress" ${t.status === "In Progress" ? "selected" : ""}>In Progress</option>
+              <option value="Parts Waiting" ${t.status === "Parts Waiting" ? "selected" : ""}>Parts Waiting</option>
+              <option value="Completed" ${t.status === "Completed" ? "selected" : ""}>Completed</option>
+            </select>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteTicket(${idx})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("adminUsersBody").innerHTML = admins.map((a, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td><strong>${esc(a.username)}</strong> ${a.username === currentAdminUser ? '<span class="badge done">You</span>' : ''}</td>
+        <td>
+          ${admins.length > 1 && a.username !== currentAdminUser
+            ? `<button class="btn btn-danger btn-sm" onclick="deleteAdminUser('${esc(a.username)}')">Delete</button>`
+            : '<span style="color:#64748b; font-size:0.82rem;">Active</span>'}
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function saveBusinessSettings() {
+    const bizName = document.getElementById("setBizName").value.trim();
+    if (!bizName) { alert("Business Name khali nahi ho sakta."); return; }
+    const current = getSettings();
+
+    saveSettingsToStorage({
+      ...current,
+      businessName: bizName,
+      tagline: document.getElementById("setTagline").value.trim(),
+      whatsappNumber: document.getElementById("setWa").value.trim(),
+      phoneDisplay: document.getElementById("setPhone").value.trim(),
+      address: document.getElementById("setAddress").value.trim(),
+      timing: document.getElementById("setTiming").value.trim()
+    });
+    applyBusinessSettings();
+    alert("Business details successfully update ho gayi!");
+  }
+
+  function saveProduct() {
+    const editId = document.getElementById("editProdId").value;
+    const name = document.getElementById("prodName").value.trim();
+    const price = Number(document.getElementById("prodPrice").value);
+    const gst = Number(document.getElementById("prodGst").value) || 0;
+
+    if (!name || isNaN(price) || price < 0) {
+      alert("Kripya item ka naam aur sahi rate dalein.");
+      return;
+    }
+
+    const products = getProducts();
+    if (editId) {
+      const idx = products.findIndex(p => p.id === Number(editId));
+      if (idx !== -1) products[idx] = { id: Number(editId), name, price, gst };
+    } else {
+      const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+      products.push({ id: newId, name, price, gst });
+    }
+
+    saveProductsToStorage(products);
+    populateProductDropdown();
+    resetProdForm();
+    renderAdminPanel();
+  }
+
+  function editProduct(id) {
+    const p = getProducts().find(item => item.id === id);
+    if (!p) return;
+    document.getElementById("editProdId").value = p.id;
+    document.getElementById("prodName").value = p.name;
+    document.getElementById("prodPrice").value = p.price;
+    document.getElementById("prodGst").value = p.gst;
+    document.getElementById("saveProdBtn").innerText = "Update Item";
+    document.getElementById("cancelEditBtn").style.display = "inline-flex";
+  }
+
+  function deleteProduct(id) {
+    if (!confirm("Kya aap is item ko delete karna chahte hain?")) return;
+    saveProductsToStorage(getProducts().filter(p => p.id !== id));
+    populateProductDropdown();
+    renderAdminPanel();
+  }
+
+  function resetProdForm() {
+    document.getElementById("editProdId").value = "";
+    document.getElementById("prodName").value = "";
+    document.getElementById("prodPrice").value = "";
+    document.getElementById("prodGst").value = 18;
+    document.getElementById("saveProdBtn").innerText = "+ Add Item";
+    document.getElementById("cancelEditBtn").style.display = "none";
+  }
+
+  function updateTicketStatus(index, newStatus) {
+    const tickets = getTickets();
+    tickets[index].status = newStatus;
+    saveTickets(tickets, [tickets[index]]);
+    renderAdminPanel();
+  }
+
+  function deleteTicket(index) {
+    if (!confirm("Kya aap is ticket ko delete karna chahte hain?")) return;
+    const tickets = getTickets();
+    const [gone] = tickets.splice(index, 1);
+    saveTickets(tickets, [], [gone.id]);
+    renderAdminPanel();
+  }
+
+  function addAdminUser() {
+    const u = document.getElementById("newAdminUser").value.trim();
+    const p = document.getElementById("newAdminPass").value;
+    if (!u || p.length < 8) {
+      alert("Username aur kam se kam 8 character ka password dalein.");
+      return;
+    }
+    const admins = getAdmins();
+    if (admins.some(a => String(a.username).toLowerCase() === u.toLowerCase())) {
+      alert("Yeh username pehle se maujood hai.");
+      return;
+    }
+    admins.push({ username: u, password: p });
+    saveAdmins(admins);
+    document.getElementById("newAdminUser").value = "";
+    document.getElementById("newAdminPass").value = "";
+    renderAdminPanel();
+    alert(`Admin user "${u}" ban gaya!`);
+  }
+
+  function deleteAdminUser(username) {
+    if (!confirm(`Kya aap admin "${username}" ko delete karna chahte hain?`)) return;
+    saveAdmins(getAdmins().filter(a => a.username !== username));
+    renderAdminPanel();
+  }
+
+  async function changeOwnPassword() {
+    const curr = document.getElementById("currPass").value;
+    const next = document.getElementById("newPass").value;
+    if (next.length < 8) {
+      alert("Naya password kam se kam 8 character ka hona chahiye.");
+      return;
+    }
+    if (isCloudConfigured()) {
+      try { await api("changePassword", { current: curr, next }); }
+      catch (err) { alert(err.message); return; }
+      document.getElementById("currPass").value = "";
+      document.getElementById("newPass").value = "";
+      alert("Password successfully badal diya gaya!");
+      return;
+    }
+    const admins = getAdmins();
+    const idx = admins.findIndex(a => a.username === currentAdminUser);
+    if (idx === -1 || String(admins[idx].password) !== curr) {
+      alert("Purana password galat hai!");
+      return;
+    }
+    admins[idx].password = next;
+    saveAdmins(admins);
+    document.getElementById("currPass").value = "";
+    document.getElementById("newPass").value = "";
+    alert("Password successfully badal diya gaya!");
+  }
+
+  // Page load hote hi Cloud se sync karein
+  syncFromCloud();
+</script>
+
+</body>
+</html>
